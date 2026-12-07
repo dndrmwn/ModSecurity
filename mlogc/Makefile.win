@@ -3,16 +3,14 @@
 ###########################################################################
 ###########################################################################
 
-# Path to Apache httpd installation
-BASE = %APACHE%
-
-# Paths to required libraries
-PCRE = %PCRE%
-CURL = %CURL%
+# Set PCRE and CURL on the NMAKE command line or in the environment.
+!IF "$(APACHE)" == "" || "$(PCRE)" == "" || "$(CURL)" == ""
+!ERROR NMAKE arguments: APACHE=dir PCRE=dir CURL=dir are required to build mlogc for Windows
+!ENDIF
 
 # Linking libraries
-LIBS = $(BASE)\lib\libapr-1.lib \
-       $(BASE)\lib\libaprutil-1.lib
+LIBS = $(APACHE)\lib\libapr-1.lib \
+       $(APACHE)\lib\libaprutil-1.lib
 
 !IF EXIST("$(PCRE)\pcre.lib")
 PCRE_LIB = "$(PCRE)\pcre.lib"
@@ -41,7 +39,7 @@ EXE = mlogc.exe
 INCLUDES = -I. -I..\apache2 \
            -I$(PCRE)\include -I$(PCRE) \
            -I$(CURL)\include -I$(CURL) \
-           -I$(BASE)\include 
+           -I$(APACHE)\include 
 
 CFLAGS= -MT $(INCLUDES) $(DEFS)
 
@@ -61,7 +59,7 @@ $(EXE): $(OBJS)
 	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJS) $(LIBS) /link /NODEFAULTLIB:MSVCRT.lib /subsystem:console
 
 install: $(EXE)
-	copy $(EXE) $(BASE)\bin
+	copy $(EXE) $(APACHE)\bin
 
 clean:
 	del $(OBJS) $(EXE) *.dll *.lib *.pdb *.idb *.ilk *.exp *.res *.rc *.bin *.manifest

@@ -1,3 +1,5 @@
+@setlocal
+
 :: Those variables should be edited as needed.
 :: Use full paths.
 
@@ -82,7 +84,7 @@ call cl 2>&1 | findstr /C:"x64"
 
 @echo All dependencies were built successfully.
 @cd "%CURRENT_DIR%"
-@exit /B 0
+@endlocal & set "PCRE_VER=%PCRE_VER%" & set "LUA_VERSION=%LUA_VERSION%" & exit /B 0
 
 :failed_to_cleanup
 @echo Failed to cleanup
@@ -130,5 +132,5 @@ call cl 2>&1 | findstr /C:"x64"
 
 :failed
 @cd %CURRENT_DIR%
-@exit /B 1
+@endlocal & exit /B 1
 

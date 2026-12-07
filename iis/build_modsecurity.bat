@@ -1,3 +1,4 @@
+@setlocal
 
 set DEPENDENCIES_DIR=dependencies\build_dir
 set OUTPUT_DIR=dependencies\release_files
@@ -39,7 +40,7 @@ copy /y ..\mlogc\mlogc.exe %OUTPUT_DIR%
 copy /y ..\iis\modsecurityiis.dll %OUTPUT_DIR%
 copy /y ..\iis\modsecurityiis.pdb %OUTPUT_DIR%
 
-exit /B 0
+@endlocal & exit /B 0
 
 :build_wrong_vcargs
 @echo Please specify a valid vcargs
@@ -51,5 +52,5 @@ exit /B 0
 
 :failed
 @cd %CURRENT_DIR%
-@exit /B 1
+@endlocal & exit /B 1
 

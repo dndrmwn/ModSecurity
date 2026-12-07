@@ -4,7 +4,7 @@
 :: General paths
 @set WORK_DIR=%cd%\dependencies\build_dir
 @set OUTPUT_DIR=%cd%\dependencies\release_files
-@set SOURCE_DIR=%USERPROFILE%\Downloads
+@set SOURCE_DIR=%cd%\dependencies\download_files
 
 :: Dependencies
 @call download_files.bat

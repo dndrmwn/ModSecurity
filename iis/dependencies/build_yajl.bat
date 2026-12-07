@@ -20,7 +20,7 @@ cmake -G"NMake Makefiles" -DCMAKE_BUILD_TYPE=Release ..
 nmake
 @if NOT (%ERRORLEVEL%) == (0) goto build_failed
 
-cd "%WORK%"
+cd "%WORK_DIR%"
 
 copy /y "%WORK_DIR%\yajl\build\%YAJL_DIR%\lib\yajl.dll" "%OUTPUT_DIR%"
 :: copy /y "%WORK_DIR%\yajl\build\%YAJL_DIR%\lib\yajl.pdb" "%OUTPUT_DIR%"

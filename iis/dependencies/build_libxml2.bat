@@ -15,7 +15,7 @@ CSCRIPT configure.js iconv=no vcmanifest=yes zlib=yes
 NMAKE -f Makefile.msvc
 @if NOT (%ERRORLEVEL%) == (0) goto build_failed
 
-cd "%WORK%"
+cd "%WORK_DIR%"
 
 copy /y "%WORK_DIR%\libxml2\win32\bin.msvc\libxml2.dll" "%OUTPUT_DIR%"
 copy /y "%WORK_DIR%\libxml2\win32\bin.msvc\libxml2.lib" "%OUTPUT_DIR%"

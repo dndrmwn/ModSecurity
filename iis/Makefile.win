@@ -50,12 +50,18 @@ INCLUDES = -I. -I.. \
 # Enables support for SecRemoteRules, external resources and enable optimization for large stream input by default on IIS.
 DEFS=$(DEFS) -DWITH_CURL -DWITH_REMOTE_RULES -DMSC_LARGE_STREAM_INPUT
 
-#	   -I$(SSDEEP) \
 # Lua is optional
 !IF "$(LUA)" != ""
-LIBS = $(LIBS) $(LUA)\lua5.1.lib
+!IF [if exist lua-version.mak del /q lua-version.mak & for %f in ("$(LUA)\lua*.lib") do @if exist "%~f" echo LUA_LIB="%~f" > lua-version.mak]
+!IF EXIST(lua-version.mak)
+!INCLUDE lua-version.mak
+LIBS = $(LIBS) $(LUA_LIB)
 DEFS=$(DEFS) -DWITH_LUA
 INCLUDES = $(INCLUDES) -I$(LUA)\include -I$(LUA) \
+!ELSE
+!ERROR Lua was enabled, but no Lua import library was found in $(LUA)
+!ENDIF
+!ENDIF
 !ENDIF
 
 # Yajl/Json is optional
@@ -113,6 +119,7 @@ $(OBJS2): ..\standalone\$*.c
 $(DLL): $(OBJS1) $(OBJS2) $(OBJS3) $(OBJS4) $(OBJS5)
         $(LINK) $(LDFLAGS) $(OBJS1) $(OBJS2) $(OBJS3) $(OBJS4) $(OBJS5) $(LIBS)
         IF EXIST $(DLL).manifest $(MT) -manifest $(DLL).manifest -outputresource:$(DLL);#1
+        del /q lua-version.mak 2>nul
 
 $(OBJS5): ModSecurityIISMessage.rc
         rc /r ModSecurityIISMessage.rc
@@ -128,3 +135,4 @@ clean:
 	del /f *.rc
 	del /f *.bin
 	del /f *.res
+        del /q lua-version.mak 2>nul

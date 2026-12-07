@@ -22,6 +22,9 @@ copy /y "%APACHE%\bin\libapriconv-1.dll" "%OUTPUT_DIR%"
 copy /y "%APACHE%\bin\libaprutil-1.dll" "%OUTPUT_DIR%"
 @if NOT (%ERRORLEVEL%) == (0) goto something_went_wrong_copy
 
+copy /y "%APACHE%\bin\libexpat.dll" "%OUTPUT_DIR%"
+@if NOT (%ERRORLEVEL%) == (0) goto something_went_wrong_copy
+
 @cd "%WORK_DIR%"
 
 @exit /B 0

@@ -14,14 +14,13 @@ mkdir "%AMD64%"
 
 mkdir "%X86%"
 
-set VCARGS32="C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvars32.bat"
-set VCARGS64="C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvarsx86_amd64.bat"
-
+@call find_vcvars.bat
+@if NOT (%ERRORLEVEL%) == (0) goto build_failed
 
 set SSDEEP_ARCH="x64"
-call build_dependencies.bat %VCARGS64%
+call build_dependencies.bat "%VCARGS64%"
 @if NOT (%ERRORLEVEL%) == (0) goto build_failed
-call build_modsecurity.bat %VCARGS64%
+call build_modsecurity.bat "%VCARGS64%"
 @if NOT (%ERRORLEVEL%) == (0) goto build_failed
 
 copy "%OUTPUT_DIR%\libapr-1.dll" "%AMD64%"
@@ -38,9 +37,9 @@ copy "%OUTPUT_DIR%\yajl.dll" "%AMD64%"
 copy "%OUTPUT_DIR%\fuzzy.dll" "%AMD64%"
 
 set SSDEEP_ARCH="x86"
-call build_dependencies.bat %VCARGS32%
+call build_dependencies.bat "%VCARGS32%"
 @if NOT (%ERRORLEVEL%) == (0) goto build_failed
-call build_modsecurity.bat %VCARGS32%
+call build_modsecurity.bat "%VCARGS32%"
 @if NOT (%ERRORLEVEL%) == (0) goto build_failed
 
 copy "%OUTPUT_DIR%\libapr-1.dll" "%X86%"

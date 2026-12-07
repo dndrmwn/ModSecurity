@@ -15,10 +15,6 @@
 @set "DIR_7ZIP=c:\program files\7-zip"
 @set PATH=%PATH%;%CMAKE_DIR%;%DIR_7ZIP%
 
-:: @set VCARGS32="C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvars32.bat"
-:: @set VCARGS64="C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvarsx86_amd64.bat"
-
-
 :: Do not edit bellow this line.
 @set CURRENT_DIR=%cd%
 
@@ -44,8 +40,7 @@ call cl 2>&1 | findstr /C:"x64"
 @if NOT (%ERRORLEVEL%) == (0) goto build_failed_cmake
 @cd "%CURRENT_DIR%"
 
-
-@echo # Apache - %HTTPD%/%APACHE24_ZIP%
+@echo # Apache - %HTTPD%/%APACHE_BIN%
 @call dependencies/build_apache.bat
 @if NOT (%ERRORLEVEL%) == (0) goto build_failed_apache
 @cd "%CURRENT_DIR%"
@@ -53,7 +48,7 @@ call cl 2>&1 | findstr /C:"x64"
 @echo # pcre. - %PCRE%
 @call dependencies/build_pcre.bat
 @if NOT (%ERRORLEVEL%) == (0) goto build_failed_pcre
-@cd "%CURRENT_DIR%
+@cd "%CURRENT_DIR%"
 
 @echo # zlib - %ZLIB%
 @call dependencies/build_zlib.bat
@@ -98,7 +93,7 @@ call cl 2>&1 | findstr /C:"x64"
 @goto failed
 
 :build_failed_apache
-@echo Failed to setup %HTTPD%/%APACHE24_ZIP%...
+@echo Failed to setup %HTTPD%/%APACHE_BIN%...
 @goto failed
 
 :build_failed_pcre

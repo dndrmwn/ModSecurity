@@ -23,6 +23,10 @@
 #include <apr_general.h>
 #include <apr_optional.h>
 
+#if defined(IIS_BUILD) && defined(WIN32)
+#undef apr_filepath_merge
+#endif
+
 
 #if (!defined(NO_MODSEC_API))
 /* Optional functions. */

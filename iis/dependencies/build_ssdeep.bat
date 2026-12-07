@@ -10,7 +10,7 @@ echo "%SOURCE_DIR%\%SSDEEP_BIN%"
 @7z.exe x "%SOURCE_DIR%\%SSDEEP%" -so | 7z.exe x -aoa -si -ttar 
 @if NOT (%ERRORLEVEL%) == (0) goto build_failed
 
-set SSDEEP_DIR=%SSDEEP_BIN:~0,-4%
+set SSDEEP_DIR=%SSDEEP:~0,-7%
 
 move "%SSDEEP_DIR%" "ssdeep"
 @if NOT (%ERRORLEVEL%) == (0) goto build_failed

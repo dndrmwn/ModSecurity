@@ -116,4 +116,8 @@ tests/*.pl
 tests/*.trs
 tests/*.log
 
-
+# IIS related stuff
+iis/dependencies/build_dir
+iis/dependencies/release_files
+iis/dependencies/download_files
+iis/release

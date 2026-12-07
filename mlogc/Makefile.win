@@ -12,8 +12,18 @@ CURL = %CURL%
 
 # Linking libraries
 LIBS = $(BASE)\lib\libapr-1.lib \
-       $(BASE)\lib\libaprutil-1.lib \
-       $(PCRE)\pcre.lib \
+       $(BASE)\lib\libaprutil-1.lib
+
+!IF EXIST("$(PCRE)\pcre.lib")
+PCRE_LIB = "$(PCRE)\pcre.lib"
+!ELSEIF EXIST("$(PCRE)\pcre2-8.lib")
+PCRE_LIB = "$(PCRE)\pcre2-8.lib"
+!ELSE
+!ERROR No PCRE import library (pcre.lib or pcre2-8.lib) was found in $(PCRE)
+!ENDIF
+
+LIBS = $(LIBS) \
+       $(PCRE_LIB) \
        $(CURL)\libcurl.lib \
        wsock32.lib
 

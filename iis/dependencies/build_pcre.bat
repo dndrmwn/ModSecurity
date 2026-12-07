@@ -5,7 +5,9 @@ cd "%WORK_DIR%"
 @if NOT EXIST "%SOURCE_DIR%\%APACHE_BIN%" goto file_not_found_bin
 
 7z.exe x "%SOURCE_DIR%\%PCRE%"
+
 set PCRE_DIR=%PCRE:~0,-4%
+set PCRE_VER=%PCRE:~0,5%
 
 move "%PCRE_DIR%" "pcre"
 
@@ -20,17 +22,29 @@ move "%PCRE_DIR%" "pcre"
 )
 
 cd "pcre"
-CMAKE -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_SHARED_LIBS=True
+
+@if "%PCRE_VER%" == "pcre2" (
+	CMAKE -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_SHARED_LIBS=ON -DPCRE2_BUILD_PCRE2_8=ON -DPCRE2_BUILD_PCRE2_16=OFF -DPCRE2_BUILD_PCRE2_32=OFF -DPCRE2_BUILD_PCRE2GREP=OFF -DPCRE2_BUILD_TESTS=OFF
+) else (
+	CMAKE -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_SHARED_LIBS=True
+)
+
 @if NOT (%ERRORLEVEL%) == (0) goto build_failed
 NMAKE
 @if NOT (%ERRORLEVEL%) == (0) goto build_failed
-cd "%WORK%"
+cd "%WORK_DIR%"
 
-copy /y "%WORK_DIR%\pcre\pcre.dll" "%OUTPUT_DIR%"
-copy /y "%WORK_DIR%\pcre\pcre.pdb" "%OUTPUT_DIR%"
-copy /y "%WORK_DIR%\pcre\pcre.lib" "%OUTPUT_DIR%"
-copy /y "%WORK_DIR%\pcre\pcre.h.generic" "%WORK_DIR%\pcre\pcre.h"
-echo "a"
+@if "%PCRE_VER%" == "pcre2" (
+	copy /y "%WORK_DIR%\pcre\pcre2-8.dll" "%OUTPUT_DIR%"
+	copy /y "%WORK_DIR%\pcre\pcre2-8.pdb" "%OUTPUT_DIR%"
+	copy /y "%WORK_DIR%\pcre\pcre2-8.lib" "%OUTPUT_DIR%"
+) else (
+	copy /y "%WORK_DIR%\pcre\pcre.dll" "%OUTPUT_DIR%"
+	copy /y "%WORK_DIR%\pcre\pcre.pdb" "%OUTPUT_DIR%"
+	copy /y "%WORK_DIR%\pcre\pcre.lib" "%OUTPUT_DIR%"
+	copy /y "%WORK_DIR%\pcre\pcre.h.generic" "%WORK_DIR%\pcre\pcre.h"
+)
+
 @exit /B 0
 
 :file_not_found_bin

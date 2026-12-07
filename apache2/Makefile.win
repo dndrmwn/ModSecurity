@@ -9,8 +9,18 @@
 # Linking libraries
 LIBS = $(APACHE)\lib\libhttpd.lib \
        $(APACHE)\lib\libapr-1.lib \
-       $(APACHE)\lib\libaprutil-1.lib \
-       $(PCRE)\pcre.lib \
+       $(APACHE)\lib\libaprutil-1.lib
+
+!IF EXIST("$(PCRE)\pcre.lib")
+PCRE_LIB = "$(PCRE)\pcre.lib"
+!ELSEIF EXIST("$(PCRE)\pcre2-8.lib")
+PCRE_LIB = "$(PCRE)\pcre2-8.lib"
+!ELSE
+!ERROR No PCRE import library (pcre.lib or pcre2-8.lib) was found in $(PCRE)
+!ENDIF
+
+LIBS = $(LIBS) \
+       $(PCRE_LIB) \
        $(CURL)\libcurl.lib \
        $(LIBXML2)\win32\bin.msvc\libxml2.lib \
        Ws2_32.lib \

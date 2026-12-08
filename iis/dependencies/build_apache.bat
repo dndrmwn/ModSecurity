@@ -1,3 +1,5 @@
+@REM Modified by Denny Darmawan, 2026: added Apache dependency copying for libexpat.
+
 @cd "%WORK_DIR%"
 @set APACHE=%WORK_DIR%\Apache24
 

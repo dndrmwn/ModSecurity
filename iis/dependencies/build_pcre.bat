@@ -1,3 +1,5 @@
+@REM Modified by Denny Darmawan, 2026: added PCRE2 build and artifact handling.
+
 ::@if NOT (%ERRORLEVEL%) == (1) Echo "Patch successfull... For more info on patch see: https://vcs.pcre.org/pcre/code/trunk/CMakeLists.txt?r1=1659&r2=1677&view=patch"
 
 cd "%WORK_DIR%"

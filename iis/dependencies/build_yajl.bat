@@ -1,3 +1,5 @@
+@REM Modified by Denny Darmawan, 2026: corrected the working-directory reference.
+
 cd "%WORK_DIR%"
 
 @if NOT EXIST "%SOURCE_DIR%\%YAJL%" goto file_not_found_bin

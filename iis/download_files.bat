@@ -1,3 +1,5 @@
+@REM Modified by Denny Darmawan, 2026: updated dependency versions, download URLs, and conditional download handling.
+
 @set CMAKE=cmake-3.31.12-windows-i386.zip
 @set PCRE=pcre2-10.49.zip
 @set ZLIB=zlib-1.4.tar.gz

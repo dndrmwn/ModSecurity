@@ -1,3 +1,5 @@
+# Modified by Denny Darmawan, 2026: corrected Windows dependency paths and added PCRE2 library selection.
+
 ###########################################################################
 ### You Will need to modify the following variables for your system
 ###########################################################################

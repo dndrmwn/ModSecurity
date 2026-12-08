@@ -1,3 +1,5 @@
+@REM Modified by Denny Darmawan, 2026: made Lua build artifact names follow the selected version.
+
 cd "%WORK_DIR%"
 
 @if NOT EXIST "%SOURCE_DIR%\%LUA%" goto file_not_found_bin

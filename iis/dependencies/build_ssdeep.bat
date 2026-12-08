@@ -1,3 +1,5 @@
+@REM Modified by Denny Darmawan, 2026: corrected the ssdeep archive directory handling.
+
 cd "%WORK_DIR%"
 
 echo "%SOURCE_DIR%\%SSDEEP%"

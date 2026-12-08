@@ -1,3 +1,5 @@
+@REM Added by Denny Darmawan, 2026: locates Visual Studio C++ build tools and their vcvars scripts.
+
 @echo off
 
 @set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"

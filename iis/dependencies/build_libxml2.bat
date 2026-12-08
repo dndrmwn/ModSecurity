@@ -1,3 +1,5 @@
+@REM Modified by Denny Darmawan, 2026: corrected libxml2 build and output paths.
+
 cd "%WORK_DIR%"
 
 @if NOT EXIST "%SOURCE_DIR%\%LIBXML2%" goto file_not_found_bin

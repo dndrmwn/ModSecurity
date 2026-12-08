@@ -1,3 +1,5 @@
+@REM Modified by Denny Darmawan, 2026: updated build cleanup and scoped environment handling.
+
 @setlocal
 
 set DEPENDENCIES_DIR=dependencies\build_dir

@@ -1,3 +1,5 @@
+@REM Modified by Denny Darmawan, 2026: refactored dependency setup, Visual Studio invocation, and environment cleanup.
+
 @setlocal
 
 :: Those variables should be edited as needed.

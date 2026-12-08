@@ -1,3 +1,5 @@
+# Modified by Denny Darmawan, 2026: updated IIS build definitions, PCRE selection, Lua detection, and libinjection paths.
+
 ###########################################################################
 #
 # Usage:   NMAKE -f Makefile.win APACHE={httpd installion dir}  PCRE={pcre dir} LIBXML2={LibXML2 dir} [   LUA={Lua dir} ]

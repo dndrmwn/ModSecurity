@@ -1,3 +1,5 @@
+@REM Modified by Denny Darmawan, 2026: updated Visual Studio detection and release packaging for dependency variants.
+
 
 echo "Building release..."
 

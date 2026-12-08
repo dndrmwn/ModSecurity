@@ -12,6 +12,8 @@
 * directly using the email address security@modsecurity.org.
 */
 
+/* Modified by Denny Darmawan, 2026: added an IIS/Windows guard for apr_filepath_merge. */
+
 #ifndef _APACHE2_H_
 #define _APACHE2_H_
 

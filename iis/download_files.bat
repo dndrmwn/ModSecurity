@@ -1,20 +1,20 @@
 @REM Modified by Denny Darmawan, 2026: updated dependency versions, download URLs, and conditional download handling.
 
 @set CMAKE=cmake-3.31.12-windows-i386.zip
-@set PCRE=pcre2-10.49.zip
+@set PCRE=pcre2-10.50.zip
 @set ZLIB=zlib-1.4.tar.gz
 @set LIBXML2=libxml2-v2.13.9.tar.gz
 @set LUA=lua-5.4.9.tar.gz
 @set CURL=curl-7.88.1.zip
-@set APACHE_SRC=httpd-2.4.71.tar.gz
-@set APACHE_BIN32=httpd-2.4.71-261112-win32-vs18.zip
-@set APACHE_BIN64=httpd-2.4.71-261112-Win64-VS18.zip
+@set APACHE_SRC=httpd-2.4.72.tar.gz
+@set APACHE_BIN32=httpd-2.4.72-261209-win32-vs18.zip
+@set APACHE_BIN64=httpd-2.4.72-261209-Win64-VS18.zip
 @set YAJL=yajl-2.1.0.zip
 @set SSDEEP=ssdeep-2.14.1.tar.gz
 @set SSDEEP_BIN=ssdeep-2.14.1-win32-binary.zip
 
 @set CMAKE_URL=https://cmake.org/files/v3.31/%CMAKE%  
-@set PCRE_URL=https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/%PCRE% 
+@set PCRE_URL=https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.50/%PCRE% 
 @set ZLIB_URL=https://zlib.net/%ZLIB%
 @set LIBXML2_URL=https://gitlab.gnome.org/GNOME/libxml2/-/archive/v2.13.9/%LIBXML2% 
 @set LUA_URL=https://www.lua.org/ftp/%LUA%
